@@ -1,0 +1,36 @@
+# Runs the Booking API and a PostgreSQL database on your laptop with one command:
+#   docker compose up --build
+# The group's main docker-compose.yml (owned by the integration lead) will
+# include this service alongside the other members' services.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: coreflow
+      POSTGRES_USER: coreflow
+      POSTGRES_PASSWORD: coreflow_dev_password
+    ports:
+      - "5432:5432"            # lets your laptop (and pgAdmin/VS Code) reach the database
+    volumes:
+      - db-data:/var/lib/postgresql/data            # keeps bookings when containers restart
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # creates tables on first start
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coreflow -d coreflow"]
+      interval: 5s
+      retries: 10
+
+  booking-api:
+    build: .
+    environment:
+      PORT: 3002
+      DATABASE_URL: postgresql://coreflow:coreflow_dev_password@db:5432/coreflow
+      ADMIN_KEY: ${ADMIN_KEY:-local-admin-key}
+      STUDIO_TIMEZONE: Asia/Colombo
+    ports:
+      - "3002:3002"
+    depends_on:
+      db:
+        condition: service_healthy   # wait until the database is ready
+
+volumes:
+  db-data:
