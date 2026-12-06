@@ -1,0 +1,28 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f7f5;
+  color: #222222;
+}
+
+header {
+  background-color: #1f2924;
+  color: #ffffff;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+section {
+  background-color: #ffffff;
+  border: 1px solid #e0e0dc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
