@@ -1,0 +1,62 @@
+# CI for the Book a Service API (Member 04).
+# Runs on every pull request and push that changes the booking-api folder.
+name: booking-api
+
+on:
+  pull_request:
+    paths: ['booking-api/**', '.github/workflows/booking-api.yml']
+  push:
+    branches: [develop, main]
+    paths: ['booking-api/**', '.github/workflows/booking-api.yml']
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: booking-api
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: booking-api/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Run tests with coverage
+        run: npm run test:coverage
+
+      - name: Check packages for known security problems
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build the Docker image
+        run: docker build -t booking-api:${{ github.sha }} .
+
+      - name: Start API + database and check the health endpoint
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 20); do
+            curl -fs http://localhost:3002/health && exit 0
+            sleep 3
+          done
+          docker compose logs
+          exit 1
+
+      - name: Smoke test - create a real booking
+        run: |
+          DATE=$(date -u -d "+2 days" +%F)
+          [ "$(date -u -d "$DATE" +%u)" = 7 ] && DATE=$(date -u -d "+3 days" +%F)
+          curl -fs -X POST http://localhost:3002/api/bookings \
+            -H 'Content-Type: application/json' \
+            -d "{\"serviceId\":5,\"date\":\"$DATE\",\"time\":\"07:00\",\"customer\":{\"name\":\"CI Test\",\"email\":\"ci@example.com\",\"phone\":\"0771234567\"}}"
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
