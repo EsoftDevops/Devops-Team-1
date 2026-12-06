@@ -1,0 +1,91 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f7f5;
+  color: #222222;
+}
+
+header {
+  background-color: #1f2924;
+  color: #ffffff;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+section {
+  background-color: #ffffff;
+  border: 1px solid #e0e0dc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+button {
+  padding: 8px 14px;
+  margin: 4px 6px 4px 0;
+  border: 1px solid #1f2924;
+  background-color: #ffffff;
+  color: #1f2924;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button.active,
+.service-card.selected button {
+  background-color: #1f2924;
+  color: #ffffff;
+}
+
+.service-card {
+  border: 1px solid #d4d4ce;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.service-card.selected {
+  border-color: #1f2924;
+  background-color: #f0f4f2;
+}
+
+#time-slots {
+  margin-top: 10px;
+}
+
+.form-row {
+  margin: 10px 0;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.form-row input {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+}
+
+.error-msg {
+  color: #b42318;
+  font-weight: bold;
+}
+
+.success-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 6px;
+  background-color: #eaf6ee;
+  border: 1px solid #2e7d32;
+}
