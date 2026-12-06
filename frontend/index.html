@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nufloe | Fitness & Wellness Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <h1 class="logo">Nufloe</h1>
+    <nav class="nav-links">
+      <a href="#classes">Classes</a>
+      <a href="#about">Why Nufloe</a>
+      <a href="booking.html" class="btn-nav">Book a Class</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Move Better. Feel Stronger.</h2>
+      <p>Book energizing Yoga, HIIT, and Pilates sessions with certified instructors in seconds.</p>
+      <div class="hero-actions">
+        <button id="heroBookBtn" class="btn-primary">Book a Fitness Class</button>
+        <a href="#classes" class="btn-secondary">Explore Classes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Classes Section -->
+  <main class="container">
+    <section id="classes" class="section">
+      <h3>Popular Fitness Classes</h3>
+      <div class="class-grid">
+        <div class="card">
+          <span class="badge">Yoga</span>
+          <h4>Morning Vinyasa Flow</h4>
+          <p>60 mins • Build flexibility, balance, and calm focus to start your day.</p>
+          <button class="btn-card book-trigger" data-category="Yoga">Book Yoga</button>
+        </div>
+
+        <div class="card">
+          <span class="badge">HIIT</span>
+          <h4>Full-Body HIIT Burn</h4>
+          <p>45 mins • High-energy cardio and strength intervals for maximum endurance.</p>
+          <button class="btn-card book-trigger" data-category="HIIT">Book HIIT</button>
+        </div>
+
+        <div class="card">
+          <span class="badge">Pilates</span>
+          <h4>Core &amp; Mat Pilates</h4>
+          <p>50 mins • Low-impact core conditioning and posture alignment.</p>
+          <button class="btn-card book-trigger" data-category="Pilates">Book Pilates</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Nufloe Section -->
+    <section id="about" class="section info-banner">
+      <h3>Simple, Instant Class Reservations</h3>
+      <p>Pick your favorite workout style, choose a convenient time slot, and reserve your spot online with zero hassle.</p>
+      <a href="booking.html" class="btn-primary">Go to Booking Page</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Nufloe Fitness &amp; Wellness. DevOps Team 1 Project.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
