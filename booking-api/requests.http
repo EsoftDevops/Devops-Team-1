@@ -1,0 +1,28 @@
+### Works with the VS Code "REST Client" extension: click "Send Request" above each block.
+@base = http://localhost:3002
+
+### Health check
+GET {{base}}/health
+
+### Create a booking (change the date to a Mon-Sat within the next 30 days)
+POST {{base}}/api/bookings
+Content-Type: application/json
+
+{
+  "serviceId": 5,
+  "date": "2026-12-15",
+  "time": "07:00",
+  "customer": {
+    "name": "Sandeepya Perera",
+    "email": "sandeepya@example.com",
+    "phone": "0771234567"
+  },
+  "notes": "First class"
+}
+
+### Look up a booking (paste the reference you got back)
+GET {{base}}/api/bookings/BK-XXXXXX
+
+### Admin list (needs the admin key)
+GET {{base}}/api/admin/bookings
+x-admin-key: local-admin-key
